@@ -16,7 +16,7 @@
                     @forelse ($pertanyaan as $item)
                     <div class="col">
                         <div class="card my-2">
-                            <img src="{{ asset('/image/'.$item->gambar) }}" style="height:200px" class="card-img-top"
+                            <img src="{{ asset('/images/pertanyaan/'.$item->gambar) }}" style="height:200px" class="card-img-top"
                                 alt="...">
                             <div class="card-body">
                                 <a href="/pertanyaan/{{ $item->id }}" title="{{ $item->judul }}"

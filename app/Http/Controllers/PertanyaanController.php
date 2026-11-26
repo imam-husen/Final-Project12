@@ -60,7 +60,7 @@ class PertanyaanController extends Controller
 
         $gambarName = time().'.'.$request->gambar->extension();  
    
-        $request->gambar->move(public_path('image'), $gambarName);
+        $request->gambar->move(public_path('images/pertanyaan'), $gambarName);
 
         $pertanyaan = new Pertanyaan;
         
@@ -71,7 +71,7 @@ class PertanyaanController extends Controller
         $pertanyaan->gambar = $gambarName;
 
         $pertanyaan->save();
-        Alert::success('Berhasil','Berhasail Menambahkan Pertanyaan Baru');
+        Alert::success('Berhasil','Berhasil Menambahkan Pertanyaan Baru');
 
         return redirect('/pertanyaan');
     }
@@ -97,6 +97,8 @@ class PertanyaanController extends Controller
     public function edit($id)
     {
         $pertanyaanbyId = Pertanyaan::find($id);
+        $this->authorize('update', $pertanyaanbyId);
+        
         $category = Categories::all();
 
    
@@ -112,21 +114,23 @@ class PertanyaanController extends Controller
      */
     public function update(Request $request, $id)
     {
+        $pertanyaanbyId = Pertanyaan::find($id);
+        $this->authorize('update', $pertanyaanbyId);
+        
         $request->validate([
-            'gambar' => '|mimes:jpg,jpeg,png|max:2048',
+            'gambar' => 'mimes:jpg,jpeg,png|max:2048',
             'judul' => 'required',
             'content' => 'required',
             'category_id' => 'required'
         ]);
-        $pertanyaanbyId = Pertanyaan::find($id);
         
         if($request->has('gambar')){
-            $path ="image/";
-            File::delete($path .$pertanyaanbyId->gambar);
+            $path = "images/pertanyaan/";
+            File::delete(public_path($path . $pertanyaanbyId->gambar));
 
             $gambarName = time().'.'.$request->gambar->extension();  
    
-            $request->gambar->move(public_path('image'), $gambarName);
+            $request->gambar->move(public_path('images/pertanyaan'), $gambarName);
 
 
             $pertanyaanbyId->gambar = $gambarName;
@@ -139,7 +143,7 @@ class PertanyaanController extends Controller
         $pertanyaanbyId->category_id= $request['category_id'];
 
         $pertanyaanbyId->save();
-        Alert::success('Berhasil','Berhasail Update Pertanyaan Baru');
+        Alert::success('Berhasil','Berhasil Update Pertanyaan');
         
         return redirect('/pertanyaan');
        
@@ -154,14 +158,15 @@ class PertanyaanController extends Controller
     public function destroy($id)
     {
         $pertanyaanbyId = Pertanyaan::find($id);
+        $this->authorize('delete', $pertanyaanbyId);
        
         
-        $path ="image/";
-        File::delete($path .$pertanyaanbyId->gambar);
+        $path = "images/pertanyaan/";
+        File::delete(public_path($path . $pertanyaanbyId->gambar));
 
         
         $pertanyaanbyId->delete();
-        Alert::success('Berhasil','Berhasail Menghapus Pertanyaan');
+        Alert::success('Berhasil','Berhasil Menghapus Pertanyaan');
         return redirect('/pertanyaan');
     }
 }

@@ -32,29 +32,6 @@
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/css/toastr.min.css">
 
-
-    <!-- Custom Stylesheet for Sticky Footer -->
-   
-    <style>
-        body {
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-            margin: 0;
-        }
-    
-        .custom-content-container {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            justify-content: flex-start;
-        }
-    
-        footer {
-            margin-top: auto;
-        }
-    </style>
 </head>
 
 <body>
@@ -68,7 +45,7 @@
 
     <!-- Main Content -->
     
-        <div class="custom-content container">
+        <div class="container-fluid pt-4 px-4">
             <h3>@yield('judul')</h3>
             @yield('content')
         </div>
@@ -76,20 +53,18 @@
     <!-- End Main Content -->
 
     <!-- Footer Start -->
-    <footer>
-        <div class="container-fluid pt-4 px-4">
-            <div class="bg-light rounded-top p-4">
-                <div class="row">
-                    <div class="col-12 col-sm-6 text-center text-sm-start">
-                        &copy; <a href="#">Your Site Name</a>, All Right Reserved.
-                    </div>
-                    <div class="col-12 col-sm-6 text-center text-sm-end">
-                        Designed By <a href="https://htmlcodex.com">HTML Codex</a>
-                    </div>
+    <div class="container-fluid pt-4 px-4">
+        <div class="bg-light rounded-top p-4">
+            <div class="row">
+                <div class="col-12 col-sm-6 text-center text-sm-start">
+                    &copy; <a href="#">Your Site Name</a>, All Right Reserved.
+                </div>
+                <div class="col-12 col-sm-6 text-center text-sm-end">
+                    Designed By <a href="https://htmlcodex.com">HTML Codex</a>
                 </div>
             </div>
         </div>
-    </footer>
+    </div>
     <!-- Footer End -->
 
     <!-- Back to Top -->

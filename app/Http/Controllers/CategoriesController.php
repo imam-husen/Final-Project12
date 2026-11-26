@@ -63,7 +63,7 @@ class CategoriesController extends Controller
         
 
         $category->save();
-        Alert::success('Berhasil','Berhasail Menambahkan Categories Baru');
+        Alert::success('Berhasil','Berhasil Menambahkan Categories Baru');
 
         return redirect('/categories');
     }
@@ -111,6 +111,7 @@ class CategoriesController extends Controller
         $categoriesbyId->nama= $request['nama'];
 
         $categoriesbyId->save();
+        Alert::success('Berhasil','Berhasil Update Category');
         return redirect('/categories');
     }
 
@@ -127,6 +128,7 @@ class CategoriesController extends Controller
         
 
         $categoriesbyId->delete();
+        Alert::success('Berhasil','Berhasil Menghapus Category');
         return redirect('/categories');
     }
 }

@@ -14,7 +14,15 @@ class ProfileController extends Controller
 
         $detailprofile = Profile::where('user_id',$iduser)->first();
 
-        
+        // Jika profil belum ada, buat profil baru
+        if (!$detailprofile) {
+            $detailprofile = Profile::create([
+                'user_id' => $iduser,
+                'biodata' => '-',
+                'umur' => 0,
+                'alamat' => '-'
+            ]);
+        }
         
         return view('profile.index',['detailprofile'=> $detailprofile]);
     }

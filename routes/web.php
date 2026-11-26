@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Auth;
 */
 
 Route::get('/', function () {
-    return view('layouts.master');
+    return redirect('/pertanyaan');
 });
 
 Route::middleware(['auth'])->group(function() {
@@ -40,10 +40,6 @@ Route::resource('jawaban', JawabanController::class);
 
 //CRUD Pertanyaan
 Route::resource('pertanyaan', PertanyaanController::class);
-
-Auth::routes();
-
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
 Auth::routes();
 

@@ -51,7 +51,7 @@
         <h4 class="card-title">{{$pertanyaanbyId->judul}}</h4>
         <h6 class="card-text">Ditulis oleh : {{$pertanyaanbyId->user->name}}</h6>
         <p class="card-text"><small class="text-muted">{{$pertanyaanbyId->created_at->diffForHumans()}}</small></p>
-        <img src="{{asset('/image/' .$pertanyaanbyId->gambar) }}" alt="" srcset="" class="rounded mx-auto d-block my-3" style="height:200px" class="card-img-top">
+        <img src="{{asset('/images/pertanyaan/' .$pertanyaanbyId->gambar) }}" alt="" srcset="" class="rounded mx-auto d-block my-3" style="height:200px" class="card-img-top">
         <p class="card-description">
             {!!$pertanyaanbyId->content!!}
         </p><br><br>

@@ -99,8 +99,9 @@ class JawabanController extends Controller
      */
     public function edit($id)
     {
-        //
         $jawaban = Jawaban::find($id);
+        $this->authorize('update', $jawaban);
+        
         return view('jawaban.update', compact('jawaban'));
     }
 
@@ -113,7 +114,9 @@ class JawabanController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+        $jawaban = Jawaban::find($id);
+        $this->authorize('update', $jawaban);
+        
         $request->validate([
             'jawaban' => 'required',
             'gambar' => 'mimes:jpg,png,jpeg|max:2048',
@@ -124,23 +127,21 @@ class JawabanController extends Controller
     );
     $id_user = Auth::id();
 
-    $jawaban = Jawaban::find($id);
     if ($request->has('gambar')){
         $path = "images/jawaban/";
-        File::delete($path . $jawaban->gambar);
+        File::delete(public_path($path . $jawaban->gambar));
         $namagambar = time().'.'.$request->gambar->extension();  
         
         $request->gambar->move(public_path('images/jawaban'), $namagambar);
 
         $jawaban->gambar = $namagambar;
-        $jawaban->save();
     }
 
     $jawaban->jawaban = $request->jawaban;
     $jawaban->users_id = $id_user;
     $jawaban->pertanyaan_id = $request->pertanyaan_id;
     $jawaban->save();
-    // toastr()->success('Jawaban kamu berhasil diedit.', 'Berhasil!');
+    Alert::success('Berhasil','Jawaban kamu berhasil diedit');
     return redirect('/pertanyaan/'.$request->pertanyaan_id);
 
     }
@@ -153,15 +154,16 @@ class JawabanController extends Controller
      */
     public function destroy($id)
     {
-        //
         $jawaban = Jawaban::find($id);
+        $this->authorize('delete', $jawaban);
+        
         $pertanyaan_id = $jawaban->pertanyaan_id;
 
         $path = "images/jawaban/";
-        File::delete($path . $jawaban->gambar);
+        File::delete(public_path($path . $jawaban->gambar));
          
         $jawaban->delete();  
-        // toastr()->error('Jawaban kamu berhasil dihapus', 'Berhasil!');
+        Alert::success('Berhasil','Jawaban kamu berhasil dihapus');
         return redirect('/pertanyaan/'.$pertanyaan_id);
 
     }
